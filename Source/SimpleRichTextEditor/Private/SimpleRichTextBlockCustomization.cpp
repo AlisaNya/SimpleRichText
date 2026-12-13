@@ -325,6 +325,25 @@ TSharedRef<IDetailCustomization> FSimpleRichTextBlockCustomization::MakeInstance
 	return MakeShared<FSimpleRichTextBlockCustomization>();
 }
 
+void FSimpleRichTextBlockCustomization::Register()
+{
+	FPropertyEditorModule& PropertyModule = FModuleManager::LoadModuleChecked<FPropertyEditorModule>("PropertyEditor");
+	PropertyModule.RegisterCustomClassLayout(
+		USimpleRichTextBlock::StaticClass()->GetFName(),
+		FOnGetDetailCustomizationInstance::CreateStatic(&FSimpleRichTextBlockCustomization::MakeInstance));
+	PropertyModule.NotifyCustomizationModuleChanged();
+}
+
+void FSimpleRichTextBlockCustomization::Unregister()
+{
+	if (FModuleManager::Get().IsModuleLoaded("PropertyEditor"))
+	{
+		FPropertyEditorModule& PropertyModule = FModuleManager::GetModuleChecked<FPropertyEditorModule>("PropertyEditor");
+		PropertyModule.UnregisterCustomClassLayout(USimpleRichTextBlock::StaticClass()->GetFName());
+		PropertyModule.NotifyCustomizationModuleChanged();
+	}
+}
+
 void FSimpleRichTextBlockCustomization::CustomizeDetails(IDetailLayoutBuilder& DetailBuilder)
 {
 	TSharedRef<IPropertyHandle> SegmentsHandle = DetailBuilder.GetProperty(GET_MEMBER_NAME_CHECKED(USimpleRichTextBlock, Segments));

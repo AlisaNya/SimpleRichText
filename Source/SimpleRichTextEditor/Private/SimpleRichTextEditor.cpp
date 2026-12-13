@@ -11,21 +11,12 @@
 
 void FSimpleRichTextEditorModule::StartupModule()
 {
-	FPropertyEditorModule& PropertyModule = FModuleManager::LoadModuleChecked<FPropertyEditorModule>("PropertyEditor");
-	PropertyModule.RegisterCustomClassLayout(
-		USimpleRichTextBlock::StaticClass()->GetFName(),
-		FOnGetDetailCustomizationInstance::CreateStatic(&FSimpleRichTextBlockCustomization::MakeInstance));
-	PropertyModule.NotifyCustomizationModuleChanged();
+	FSimpleRichTextBlockCustomization::Register();
 }
 
 void FSimpleRichTextEditorModule::ShutdownModule()
 {
-	if (FModuleManager::Get().IsModuleLoaded("PropertyEditor"))
-	{
-		FPropertyEditorModule& PropertyModule = FModuleManager::GetModuleChecked<FPropertyEditorModule>("PropertyEditor");
-		PropertyModule.UnregisterCustomClassLayout(USimpleRichTextBlock::StaticClass()->GetFName());
-		PropertyModule.NotifyCustomizationModuleChanged();
-	}
+	FSimpleRichTextBlockCustomization::Unregister();
 }
 
 #undef LOCTEXT_NAMESPACE

@@ -338,7 +338,7 @@ void USimpleRichTextBlock::PostEditChangeProperty(FPropertyChangedEvent& Propert
 	}
 	else if (bSingleField && bModeChanged)
 	{
-		if (CombinedText.IsEmpty() && Segments.Num() > 0)
+		if (Segments.Num() > 0)
 		{
 			// Switching over: show the existing segments as one text.
 			CombinedText = FText::FromString(BuildCombinedFromSegments());

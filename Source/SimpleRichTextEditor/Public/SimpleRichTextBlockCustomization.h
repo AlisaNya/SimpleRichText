@@ -15,5 +15,8 @@ class FSimpleRichTextBlockCustomization : public IDetailCustomization
 public:
 	static TSharedRef<IDetailCustomization> MakeInstance();
 
+	static void Register();
+	static void Unregister();
+	
 	virtual void CustomizeDetails(IDetailLayoutBuilder& DetailBuilder) override;
 };
